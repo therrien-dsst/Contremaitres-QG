@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contremaîtres — Chantier QG Police</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+  :root {
+    --bleu: #00386B; --bleu-fonce: #00285A; --noir: #111111;
+    --gris-clair: #F4F4F4; --blanc: #FFFFFF;
+    --vert: #1A7A3C; --rouge: #C0392B; --texte: #222222; --bordure: #DDDDDD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Barlow', sans-serif; background: var(--gris-clair); color: var(--texte); min-height: 100vh; }
+  .header { background: var(--blanc); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .header-inner { display: flex; align-items: center; justify-content: space-around; padding: 4px 6px; background: white; }
+  .logo-img { height: 100px; width: auto; display: block; }
+  @media (max-width: 480px) { .logo-img { height: 80px; } }
+  .header-title-bar { background: var(--bleu); color: white; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 12px 16px; }
+  .header-sub-bar { background: var(--bleu-fonce); color: #CFE0F2; text-align: center; font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500; padding: 6px 16px; }
+  .main { max-width: 680px; margin: 0 auto; padding: 20px 16px 60px; }
+
+  /* CONTACT DE SECOURS */
+  .secours-card { background: #FFF3CD; border: 2px solid #FFCA28; padding: 16px 18px; margin-bottom: 22px; }
+  .secours-label { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7B4F00; margin-bottom: 8px; }
+  .secours-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .secours-info { flex: 1; min-width: 180px; }
+  .secours-nom { font-size: 17px; font-weight: 700; color: var(--texte); }
+  .secours-role { font-size: 13px; color: #555; }
+  .secours-entreprise { font-size: 13px; color: #555; }
+
+  /* RECHERCHE */
+  .search-wrap { margin-bottom: 18px; }
+  .search-wrap label { display: block; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #555; margin-bottom: 6px; }
+  #recherche { width: 100%; padding: 14px 16px; border: 2px solid var(--bordure); font-family: 'Barlow', sans-serif; font-size: 18px; color: var(--texte); background: white; outline: none; }
+  #recherche:focus { border-color: var(--bleu); }
+
+  /* LISTE */
+  .liste-titre { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #555; margin: 20px 0 10px; }
+  .contact-item { background: var(--blanc); border: 1px solid var(--bordure); border-left: 4px solid var(--bleu); padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .contact-info { flex: 1; min-width: 0; }
+  .contact-entreprise { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--bleu); }
+  .contact-nom { font-size: 18px; font-weight: 700; color: var(--texte); margin-top: 2px; }
+  .btn-appel { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: var(--vert); color: white; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none; border: none; }
+  .btn-appel:active { background: #145E2E; }
+
+  .vide-msg { text-align: center; color: #777; font-size: 14px; padding: 24px 12px; line-height: 1.6; }
+
+  @media (max-width: 420px) {
+    .contact-item { flex-direction: column; align-items: stretch; }
+    .btn-appel { justify-content: center; }
+  }
+</style>
+<script src="contremaitres.js"></script>
+</head>
+<body>
+<div class="header">
+  <!--
+    ⚠️ LOGOS À COLLER ICI (voir note ci-dessous)
+    Remplacez ce commentaire par le bloc <div class="header-inner">...</div>
+    copié tel quel depuis Accueil_SST.html, Inspection SST.html ou Pause SST.html
+    (juste après <div class="header">). Il contient les 2 logos Therrien en
+    base64 — copier-coller direct depuis un de vos fichiers existants garantit
+    des images intactes, sans passer par une retranscription.
+  -->
+  <div class="header-title-bar">Contremaîtres — Livraisons</div>
+  <div class="header-sub-bar">Chantier QG Police</div>
+</div>
+<div class="main">
+
+  <div class="secours-card">
+    <div class="secours-label">Nom non trouvé ou en cas de doute — contactez</div>
+    <div class="secours-row">
+      <div class="secours-info">
+        <div class="secours-nom" id="secours-nom"></div>
+        <div class="secours-role" id="secours-role"></div>
+        <div class="secours-entreprise" id="secours-entreprise"></div>
+      </div>
+      <a class="btn-appel" id="secours-appel" href="#">📞 Appeler</a>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <label for="recherche">Rechercher le contremaître (nom indiqué sur votre bon de livraison)</label>
+    <input type="text" id="recherche" placeholder="Tapez un nom..." autocomplete="off">
+  </div>
+
+  <div class="liste-titre">Liste des contremaîtres</div>
+  <div id="liste"></div>
+
+</div>
+<script>
+  function normaliser(txt) {
+    return (txt || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  }
+
+  function telHref(tel) {
+    return 'tel:' + (tel || '').toString().replace(/[^\d+]/g, '');
+  }
+
+  // Contact de secours
+  if (typeof CONTACT_SECOURS_QG !== 'undefined') {
+    document.getElementById('secours-nom').textContent = CONTACT_SECOURS_QG.nom;
+    document.getElementById('secours-role').textContent = CONTACT_SECOURS_QG.role || '';
+    document.getElementById('secours-entreprise').textContent = CONTACT_SECOURS_QG.entreprise || '';
+    document.getElementById('secours-appel').href = telHref(CONTACT_SECOURS_QG.tel);
+  }
+
+  var liste = document.getElementById('liste');
+  var donnees = (typeof CONTREMAITRES_QG !== 'undefined') ? CONTREMAITRES_QG : [];
+
+  function afficherListe(filtre) {
+    liste.innerHTML = '';
+    var f = normaliser(filtre);
+    var resultats = donnees.filter(function(c) {
+      return normaliser(c.nom).indexOf(f) !== -1 || normaliser(c.entreprise).indexOf(f) !== -1;
+    });
+
+    if (donnees.length === 0) {
+      var vide = document.createElement('div');
+      vide.className = 'vide-msg';
+      vide.innerHTML = 'La liste des contremaîtres est en cours de mise à jour.<br>Utilisez le contact ci-dessus en attendant.';
+      liste.appendChild(vide);
+      return;
+    }
+
+    if (resultats.length === 0) {
+      var aucun = document.createElement('div');
+      aucun.className = 'vide-msg';
+      aucun.textContent = 'Aucun résultat. Utilisez le contact ci-dessus.';
+      liste.appendChild(aucun);
+      return;
+    }
+
+    resultats.forEach(function(c) {
+      var item = document.createElement('div');
+      item.className = 'contact-item';
+      item.innerHTML =
+        '<div class="contact-info">' +
+          '<div class="contact-entreprise"></div>' +
+          '<div class="contact-nom"></div>' +
+        '</div>' +
+        '<a class="btn-appel" href="' + telHref(c.tel) + '">📞 Appeler</a>';
+      item.querySelector('.contact-entreprise').textContent = c.entreprise || '';
+      item.querySelector('.contact-nom').textContent = c.nom || '';
+      liste.appendChild(item);
+    });
+  }
+
+  document.getElementById('recherche').addEventListener('input', function() {
+    afficherListe(this.value);
+  });
+
+  afficherListe('');
+</script>
+</body>
+</html>
