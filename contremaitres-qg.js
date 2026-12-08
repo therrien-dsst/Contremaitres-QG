@@ -12,3 +12,9 @@ var CONTACT_SECOURS_QG = {
   role: "Surintendant",
   tel: "819-386-8209"
 };
+var CONTACT_SECOURS_QG2 = {
+  entreprise: "Therrien inc.",
+  nom: "Jimmy Dumont",
+  role: "Contremaître",
+  tel: "819-701-2533"
+};
