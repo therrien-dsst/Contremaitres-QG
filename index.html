@@ -24,7 +24,7 @@
   /* CONTACT DE SECOURS */
   .secours-card { background: #FFF3CD; border: 2px solid #FFCA28; padding: 16px 18px; margin-bottom: 22px; order: 10; margin-top: 22px; }
   .secours-label { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7B4F00; margin-bottom: 8px; }
-  .secours-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .secours-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .secours-row + .secours-row { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #FFCA28; } .secours-tel { font-size: 13px; color: #555; font-weight: 600; }
   .secours-info { flex: 1; min-width: 180px; }
   .secours-nom { font-size: 17px; font-weight: 700; color: var(--texte); }
   .secours-role { font-size: 13px; color: #555; }
@@ -41,7 +41,7 @@
   .contact-item { background: var(--blanc); border: 1px solid var(--bordure); border-left: 4px solid var(--bleu); padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .contact-info { flex: 1; min-width: 0; }
   .contact-entreprise { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--bleu); }
-  .contact-nom { font-size: 18px; font-weight: 700; color: var(--texte); margin-top: 2px; } .contact-titre { font-size: 13px; color: #555; margin-top: 2px; }
+  .contact-nom { font-size: 18px; font-weight: 700; color: var(--texte); margin-top: 2px; } .contact-titre { font-size: 13px; color: #555; margin-top: 2px; } .contact-tel { font-size: 13px; color: #555; margin-top: 2px; font-weight: 600; }
   .btn-appel { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: var(--vert); color: white; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: none; border: none; }
   .btn-appel:active { background: #145E2E; }
 
@@ -72,9 +72,9 @@
       <div class="secours-info">
         <div class="secours-nom" id="secours-nom"></div>
         <div class="secours-role" id="secours-role"></div>
-        <div class="secours-entreprise" id="secours-entreprise"></div>
+        <div class="secours-entreprise" id="secours-entreprise"></div><div class="secours-tel" id="secours-tel"></div>
       </div>
-      <a class="btn-appel" id="secours-appel" href="#">📞 Appeler</a>
+      <a class="btn-appel" id="secours-appel" href="#">📞 Appeler</a></div><div class="secours-row"><div class="secours-info"><div class="secours-nom" id="secours2-nom"></div><div class="secours-role" id="secours2-role"></div><div class="secours-entreprise" id="secours2-entreprise"></div><div class="secours-tel" id="secours2-tel"></div></div><a class="btn-appel" id="secours2-appel" href="#">📞 Appeler</a>
     </div>
   </div>
 
@@ -100,8 +100,8 @@
   if (typeof CONTACT_SECOURS_QG !== 'undefined') {
     document.getElementById('secours-nom').textContent = CONTACT_SECOURS_QG.nom;
     document.getElementById('secours-role').textContent = CONTACT_SECOURS_QG.role || '';
-    document.getElementById('secours-entreprise').textContent = CONTACT_SECOURS_QG.entreprise || '';
-    document.getElementById('secours-appel').href = telHref(CONTACT_SECOURS_QG.tel);
+    document.getElementById('secours-entreprise').textContent = CONTACT_SECOURS_QG.entreprise || ''; document.getElementById('secours-tel').textContent = CONTACT_SECOURS_QG.tel || '';
+    document.getElementById('secours-appel').href = telHref(CONTACT_SECOURS_QG.tel); } if (typeof CONTACT_SECOURS_QG2 !== 'undefined') { document.getElementById('secours2-nom').textContent = CONTACT_SECOURS_QG2.nom; document.getElementById('secours2-role').textContent = CONTACT_SECOURS_QG2.role || ''; document.getElementById('secours2-entreprise').textContent = CONTACT_SECOURS_QG2.entreprise || ''; document.getElementById('secours2-tel').textContent = CONTACT_SECOURS_QG2.tel || ''; document.getElementById('secours2-appel').href = telHref(CONTACT_SECOURS_QG2.tel);
   }
 
   var liste = document.getElementById('liste');
@@ -136,11 +136,11 @@
       item.innerHTML =
         '<div class="contact-info">' +
           '<div class="contact-entreprise"></div>' +
-          '<div class="contact-nom"></div>' + '<div class="contact-titre"></div>' +
+          '<div class="contact-nom"></div>' + '<div class="contact-titre"></div>' + '<div class="contact-tel"></div>' +
         '</div>' +
         '<a class="btn-appel" href="' + telHref(c.tel) + '">📞 Appeler</a>';
       item.querySelector('.contact-entreprise').textContent = c.entreprise || '';
-      item.querySelector('.contact-nom').textContent = c.nom || ''; item.querySelector('.contact-titre').textContent = c.titre || '';
+      item.querySelector('.contact-nom').textContent = c.nom || ''; item.querySelector('.contact-titre').textContent = c.titre || ''; item.querySelector('.contact-tel').textContent = c.tel || '';
       liste.appendChild(item);
     });
   }
